@@ -76,9 +76,9 @@ const ContactForm = ({ contactUsForm = true, MembershipAndDonationCards = false 
                         style={{ color: "#690000", fontSize: "17px" }}
                       >
                         <strong>
-                          <a href="mailto:info@sarniahindusociety.com">
+                          <a href="mailto:sarniahindusociety@yahoo.ca">
                             <i className="fa-solid fa-envelope mr-2"></i>
-                            info@sarniahindusociety.com
+                            sarniahindusociety@yahoo.ca
                           </a>
                         </strong>
                       </div>

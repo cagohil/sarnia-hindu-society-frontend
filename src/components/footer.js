@@ -183,10 +183,10 @@ const Footer = () => {
                 <ul className="ul-li-remove">
                   <li className="li-footer a-bbb2">
                     <a
-                      href="mailto:info@sarniahindusociety.com"
+                      href="mailto:sarniahindusociety@yahoo.ca"
                       className="a-fff"
                     >
-                      info@sarniahindusociety.com
+                      sarniahindusociety@yahoo.ca
                     </a>
                   </li>
                   <li className="li-footer a-bbb2">

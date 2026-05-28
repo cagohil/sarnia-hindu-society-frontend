@@ -16,7 +16,7 @@ const Home = () => {
   const EventLink =
     "https://calendar.google.com/calendar/embed?height=600&wkst=1&ctz=America%2FToronto&showPrint=0&src=c2FybmlhaGluZHVzb2NpZXR5QGdtYWlsLmNvbQ&color=%23F09300";
 
-  const YogaDayLink = "https://www.zeffy.com/ticketing/2025-international-yoga";
+  const YogaDayLink = "https://www.zeffy.com/en-CA/ticketing/2026-international-yoga";
 
   return (
     <div style={{ fontFamily: "Georgia, Times New Roman, Times, seri" }}>
@@ -84,7 +84,7 @@ const Home = () => {
           </div>
 
           {/* Yoga Registration Button */}
-          {/* <div className="yoga-day-container" style={{
+          <div className="yoga-day-container" style={{
             margin: "40px auto",
             maxWidth: "900px",
             textAlign: "center",
@@ -172,7 +172,7 @@ const Home = () => {
                 fontFamily: "'Playfair Display', serif",
                 letterSpacing: "1px"
               }}>
-                International Yoga Day 2025
+                International Yoga Day 2026
               </h3>
 
               <div style={{
@@ -263,7 +263,7 @@ const Home = () => {
                 </svg>
               </div>
             </div>
-          </div> */}
+          </div>
 
           {/* Diwali Link btn start here*/}
           {/* <div className="inpagecontent mb-3 mt-3">
