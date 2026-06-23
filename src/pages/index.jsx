@@ -84,7 +84,7 @@ const Home = () => {
           </div>
 
           {/* Yoga Registration Button */}
-          <div className="yoga-day-container" style={{
+          {/* <div className="yoga-day-container" style={{
             margin: "40px auto",
             maxWidth: "900px",
             textAlign: "center",
@@ -263,7 +263,7 @@ const Home = () => {
                 </svg>
               </div>
             </div>
-          </div>
+          </div> */}
 
           {/* Diwali Link btn start here*/}
           {/* <div className="inpagecontent mb-3 mt-3">
