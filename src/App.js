@@ -23,6 +23,8 @@ import Donation from "./pages/donation";
 import Contact from "./pages/contact";
 import Membership from "./pages/membership";
 import SanatanKids from "./pages/sanatan-kids";
+import ResourceLinks from "./pages/resources";
+
 
 // Browser Router
 import { Routes, Route } from "react-router-dom";
@@ -69,6 +71,7 @@ function App() {
 
 
                   <Route path="/donation" element={<Donation />} />
+                  <Route path="/resources" element={<ResourceLinks />} />
                 </Routes>
               </main>
               <Footer />

@@ -65,6 +65,16 @@ const Footer = () => {
                     </Link>
                   </li>
 
+                  <li className="li-footer p1">
+                    <Link
+                      onClick={handleClick}
+                      to="/resources"
+                      className="a-fff"
+                    >
+                      <i className="fa-solid fa-angle-right"></i> Resource Links
+                    </Link>
+                  </li>
+
                   {/* <li className="li-footer p1">
                     <Link onClick={handleClick} to="/events" className="a-fff">
                       <i className="fa-solid fa-angle-right"></i> Events

@@ -100,6 +100,7 @@ const Header = () => {
             </NavDropdown>
             <LinkContainer to="/membership"><Nav.Link className='linktwo'>Membership</Nav.Link></LinkContainer>
             <LinkContainer to="/donation"><Nav.Link className='linktwo'>Donation</Nav.Link></LinkContainer>
+            <LinkContainer to="/resources"><Nav.Link className='linktwo'>Resource Links</Nav.Link></LinkContainer>
             <LinkContainer to="/mandir-rentals"><Nav.Link className='linktwo'>Mandir Rentals</Nav.Link></LinkContainer>
             <LinkContainer to="/contact"><Nav.Link className='linktwo'>Contact</Nav.Link></LinkContainer>
             {!localStorage.getItem('adminToken') ?
