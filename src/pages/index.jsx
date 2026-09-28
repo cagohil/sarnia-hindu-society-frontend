@@ -281,7 +281,7 @@ const Home = () => {
 
           {/* navrtri card start here */}
 
-          {/* <NavratriTicketCard /> */}
+          <NavratriTicketCard />
 
           {/* navrtri card end */}
 

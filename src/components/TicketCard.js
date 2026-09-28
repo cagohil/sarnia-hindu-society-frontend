@@ -4,9 +4,9 @@ import DandiyaImage from "../assets/images/dandiya.webp";
 const TicketCard = ({
   title = "Navratri Garba Nights",
   subtitle = "Celebrate music, dance & devotion",
-  dates = "Sept 21, 27 & 28",
+  dates = "Saturday, October 17, 2026",
   description = "Join us for vibrant Navratri Garba Nights hosted by SHS. Purchase your tickets now and be part of the festive joy!",
-  href = "https://www.zeffy.com/en-CA/ticketing/shs-navaratri--2025",
+  href = "https://www.zeffy.com/en-CA/ticketing/shs-navaratri--2026",
 }) => {
   return (
     <div className="ticket-card" role="region" aria-label={`${title} ticket card`}>
