@@ -11,7 +11,7 @@ import DiwaliEvent from "../components/DiwaliTicketCard";
 
 const Home = () => {
   const DiwaliLink =
-    "https://www.zeffy.com/ticketing/8a3c5201-fdd2-4dc3-9a8d-79540d29625a";
+    "https://www.zeffy.com/en-CA/ticketing/shs-diwali--2026";
 
   const EventLink =
     "https://calendar.google.com/calendar/embed?height=600&wkst=1&ctz=America%2FToronto&showPrint=0&src=c2FybmlhaGluZHVzb2NpZXR5QGdtYWlsLmNvbQ&color=%23F09300";
@@ -281,7 +281,7 @@ const Home = () => {
 
           {/* navrtri card start here */}
 
-          <NavratriTicketCard />
+          {/* <NavratriTicketCard /> */}
 
           {/* navrtri card end */}
 
