@@ -83,6 +83,9 @@ const Home = () => {
             </div>
           </div>
 
+          {/* Latest events (managed by admin via "Add Event") */}
+          <Events hideWhenEmpty heading="Latest Events" />
+
           {/* Yoga Registration Button */}
           {/* <div className="yoga-day-container" style={{
             margin: "40px auto",

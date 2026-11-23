@@ -1,25 +1,41 @@
 import { useState } from "react";
-import { toast } from "react-toastify"; // Import toast
+import { toast } from "react-toastify";
 import EventContext from "./EventContext";
+
+const EVENT_FIELDS = [
+  "title",
+  "subtitle",
+  "eventimage",
+  "description",
+  "time",
+  "date",
+  "address",
+  "link",
+  "buttonText",
+];
+
+const toPayload = (data) =>
+  EVENT_FIELDS.reduce((acc, field) => {
+    acc[field] = data[field] ?? "";
+    return acc;
+  }, {});
 
 const EventState = (props) => {
   const host = "https://sarnia.vercel.app"; // Replace with your backend URL
 
   const [event, setEvent] = useState([]);
-  const [loading, setLoading] = useState(false); // Loader state
+  const [loading, setLoading] = useState(false);
 
-  // Get all events
+  // Get all events (backend returns newest first)
   const getEvent = async () => {
     setLoading(true);
     try {
       const response = await fetch(`${host}/api/events/fetchallevents`, {
         method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
       });
       const json = await response.json();
-      setEvent(json);
+      setEvent(Array.isArray(json) ? json : []);
     } catch (error) {
       console.error("Error fetching events:", error);
       toast.error("Failed to fetch events");
@@ -29,7 +45,7 @@ const EventState = (props) => {
   };
 
   // Add an event
-  const addEvent = async (title, description, time, date, address) => {
+  const addEvent = async (data) => {
     setLoading(true);
     try {
       const response = await fetch(`${host}/api/events/addevent`, {
@@ -38,13 +54,13 @@ const EventState = (props) => {
           "Content-Type": "application/json",
           adminToken: localStorage.getItem("adminToken"),
         },
-        body: JSON.stringify({ title, description, time, date, address }),
+        body: JSON.stringify(toPayload(data)),
       });
 
       if (!response.ok) throw new Error("Failed to add event");
 
       const newEvent = await response.json();
-      setEvent((prevEvents) => [...prevEvents, newEvent]);
+      setEvent((prevEvents) => [newEvent, ...prevEvents]);
       toast.success("Event added successfully!");
     } catch (error) {
       console.error("Error adding event:", error);
@@ -55,27 +71,23 @@ const EventState = (props) => {
   };
 
   // Edit an event
-  const editEvent = async (id, title, description, time, date, address) => {
+  const editEvent = async (id, data) => {
     setLoading(true);
     try {
+      const payload = toPayload(data);
       const response = await fetch(`${host}/api/events/updateevent/${id}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
           adminToken: localStorage.getItem("adminToken"),
         },
-        body: JSON.stringify({ title, description, time, date, address }),
+        body: JSON.stringify(payload),
       });
 
       if (!response.ok) throw new Error("Failed to update event");
 
-      const updatedEvent = await response.json();
-
-      // Update the local state immediately
       setEvent((prevEvents) =>
-        prevEvents.map((ev) =>
-          ev._id === id ? { ...ev, title, description, time, date, address } : ev
-        )
+        prevEvents.map((ev) => (ev._id === id ? { ...ev, ...payload } : ev))
       );
       toast.success("Event updated successfully!");
     } catch (error) {
@@ -112,14 +124,7 @@ const EventState = (props) => {
 
   return (
     <EventContext.Provider
-      value={{
-        event,
-        getEvent,
-        addEvent,
-        editEvent,
-        deleteEvent,
-        loading, // Expose loading state
-      }}
+      value={{ event, getEvent, addEvent, editEvent, deleteEvent, loading }}
     >
       {props.children}
     </EventContext.Provider>

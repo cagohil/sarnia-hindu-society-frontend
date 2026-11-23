@@ -350,6 +350,40 @@
   font-weight: 900;
 }
 
+/* dynamic event cards grid */
+.ticket-card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 32px;
+  padding-top: 20px;
+}
+
+.ticket-card-col {
+  flex: 0 1 420px;
+  max-width: 100%;
+  display: flex;
+}
+
+.ticket-card-col .ticket-card {
+  width: 100%;
+  margin: 40px auto 20px;
+}
+
+.ticket-card__address {
+  margin: 0 0 6px 0;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.ticket-card__admin {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(179, 0, 0, 0.15);
+}
+
 /* Responsive */
 @media (max-width: 480px) {
   .ticket-card { max-width: 92%; border-radius: 10px; }
