@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Dussehra bow and arrow">
+  <defs>
+    <clipPath id="dussehra-clip"><circle cx="100" cy="100" r="100"/></clipPath>
+    <radialGradient id="ds-bg" cx="50%" cy="45%" r="62%">
+      <stop offset="0" stop-color="#fff1d6"/>
+      <stop offset="1" stop-color="#ffab6b"/>
+    </radialGradient>
+    <linearGradient id="ds-bow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8d2a0a"/>
+      <stop offset="0.5" stop-color="#c0561e"/>
+      <stop offset="1" stop-color="#8d2a0a"/>
+    </linearGradient>
+    <linearGradient id="ds-fire" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff176"/>
+      <stop offset="1" stop-color="#ff5722"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="100" fill="url(#ds-bg)"/>
+  <g clip-path="url(#dussehra-clip)">
+
+  <!-- sun halo -->
+  <circle cx="100" cy="100" r="58" fill="#ffcc80" opacity="0.5"/>
+
+  <g transform="translate(100 100) scale(0.8) translate(-112 -100)">
+  <!-- bow -->
+  <path d="M70 26c40 22 40 126 0 148" fill="none" stroke="url(#ds-bow)" stroke-width="9" stroke-linecap="round"/>
+  <g fill="#ffca28"><circle cx="72" cy="27" r="5"/><circle cx="72" cy="173" r="5"/><rect x="92" y="94" width="8" height="12" rx="2"/></g>
+  <line x1="72" y1="30" x2="72" y2="170" stroke="#5d4037" stroke-width="1.6"/>
+
+  <!-- arrow with flaming tip -->
+  <g>
+    <line x1="60" y1="100" x2="160" y2="100" stroke="#6d4c41" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M160 90l20 10-20 10z" fill="#b0bec5"/>
+    <path d="M180 100c8-8 10-14 8-22 6 6 8 14 4 22 6-2 8-6 8-10 2 8-2 16-10 18-6 2-10-2-10-8z" fill="url(#ds-fire)"/>
+    <path d="M60 100l-10-8h10l8 8-8 8h-10z" fill="#e53935"/>
+    <path d="M70 100l-10-8h8l8 8-8 8h-8z" fill="#ffca28"/>
+  </g>
+
+  </g>
+
+  <!-- marigolds -->
+  <g>
+    <circle cx="140" cy="150" r="10" fill="#ff9800"/><circle cx="140" cy="150" r="5" fill="#e65100"/>
+    <circle cx="158" cy="140" r="8" fill="#ffc107"/><circle cx="158" cy="140" r="4" fill="#ff8f00"/>
+    <circle cx="124" cy="160" r="7" fill="#ffc107"/><circle cx="124" cy="160" r="3.5" fill="#ff8f00"/>
+  </g>
+  </g>
+</svg>

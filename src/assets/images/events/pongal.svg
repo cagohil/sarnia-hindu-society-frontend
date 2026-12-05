@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Pongal pot with sugarcane">
+  <defs>
+    <clipPath id="pongal-clip"><circle cx="100" cy="100" r="100"/></clipPath>
+    <radialGradient id="pg-bg" cx="50%" cy="40%" r="65%">
+      <stop offset="0" stop-color="#fffbe6"/>
+      <stop offset="1" stop-color="#ffd27f"/>
+    </radialGradient>
+    <linearGradient id="pg-pot" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0a04b"/>
+      <stop offset="1" stop-color="#b8651d"/>
+    </linearGradient>
+    <linearGradient id="pg-cane" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7b3f8a"/>
+      <stop offset="1" stop-color="#4a1f57"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="100" fill="url(#pg-bg)"/>
+  <g clip-path="url(#pongal-clip)">
+
+  <!-- sun rising -->
+  <circle cx="100" cy="64" r="30" fill="#ffb300" opacity="0.35"/>
+
+  <!-- sugarcanes -->
+  <g>
+    <rect x="34" y="40" width="9" height="130" rx="4" fill="url(#pg-cane)" transform="rotate(-10 38 105)"/>
+    <rect x="157" y="40" width="9" height="130" rx="4" fill="url(#pg-cane)" transform="rotate(10 162 105)"/>
+    <g stroke="#2d0f37" stroke-width="2" transform="rotate(-10 38 105)">
+      <line x1="34" y1="70" x2="43" y2="70"/><line x1="34" y1="100" x2="43" y2="100"/><line x1="34" y1="130" x2="43" y2="130"/>
+    </g>
+    <g stroke="#2d0f37" stroke-width="2" transform="rotate(10 162 105)">
+      <line x1="157" y1="70" x2="166" y2="70"/><line x1="157" y1="100" x2="166" y2="100"/><line x1="157" y1="130" x2="166" y2="130"/>
+    </g>
+    <path d="M44 38c-12-10-22-10-30-6 10 2 18 8 26 16z" fill="#558b2f"/>
+    <path d="M44 38c4-14 12-20 22-22-6 8-10 16-12 26z" fill="#7cb342"/>
+    <path d="M156 38c12-10 22-10 30-6-10 2-18 8-26 16z" fill="#558b2f"/>
+    <path d="M156 38c-4-14-12-20-22-22 6 8 10 16 12 26z" fill="#7cb342"/>
+  </g>
+
+  <!-- boiling-over rice foam -->
+  <path d="M66 86c0-12 10-20 18-14 4-10 18-12 24-2 8-6 22 0 22 14 6 0 8 8 4 12H62c-4-4-2-10 4-10z" fill="#ffffff"/>
+  <g fill="#ffffff"><circle cx="64" cy="104" r="5"/><circle cx="138" cy="106" r="5"/><circle cx="60" cy="116" r="3.5"/><circle cx="142" cy="118" r="3.5"/></g>
+
+  <!-- pot -->
+  <path d="M70 96h60l-4 8c22 8 30 26 26 42-4 18-24 28-52 28s-48-10-52-28c-4-16 4-34 26-42z" fill="url(#pg-pot)"/>
+  <path d="M68 94h64v8H68z" fill="#8d4a14" rx="3"/>
+  <!-- kolam band on pot -->
+  <path d="M56 136c24 10 64 10 88 0" stroke="#ffffff" stroke-width="3" fill="none"/>
+  <g fill="#ffffff"><circle cx="72" cy="146" r="2.4"/><circle cx="88" cy="150" r="2.4"/><circle cx="100" cy="151" r="2.4"/><circle cx="112" cy="150" r="2.4"/><circle cx="128" cy="146" r="2.4"/></g>
+  <!-- turmeric plant tied at neck -->
+  <path d="M120 100c10-10 22-12 30-8-10 2-18 6-26 12z" fill="#43a047"/>
+  <path d="M80 100c-10-10-22-12-30-8 10 2 18 6 26 12z" fill="#43a047"/>
+
+  <!-- base -->
+  <ellipse cx="100" cy="178" rx="58" ry="6" fill="#a1887f" opacity="0.5"/>
+  </g>
+</svg>

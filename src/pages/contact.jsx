@@ -4,7 +4,7 @@ import ContactForm from "../components/contactForm";
 const Contact = () => {
   return (
     <div
-      className="pt-3 pb-3 pl-3 pr-3 "
+      className="pt-3 pb-3 ps-3 pe-3 "
       style={{ fontFamily: "Georgia, Times New Roman, Times, seri" }}
     >
       <ContactForm />

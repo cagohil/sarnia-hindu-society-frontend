@@ -6,8 +6,6 @@ import image1 from "../assets/images/home-image-1.jpg";
 import image2 from "../assets/images/home-image-2.png";
 import image3 from "../assets/images/home-image-3.png";
 import EventImage from "../assets/images/event-img.jpeg";
-import NavratriTicketCard from "../components/TicketCard";
-import DiwaliEvent from "../components/DiwaliTicketCard";
 
 const Home = () => {
   const DiwaliLink =
@@ -84,7 +82,7 @@ const Home = () => {
           </div>
 
           {/* Latest events (managed by admin via "Add Event") */}
-          <Events hideWhenEmpty heading="Latest Events" />
+          <Events hideWhenEmpty />
 
           {/* Yoga Registration Button */}
           {/* <div className="yoga-day-container" style={{

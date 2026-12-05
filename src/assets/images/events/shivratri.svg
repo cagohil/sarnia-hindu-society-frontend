@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Maha Shivratri trishul and damru">
+  <defs>
+    <clipPath id="shivratri-clip"><circle cx="100" cy="100" r="100"/></clipPath>
+    <radialGradient id="sv-bg" cx="50%" cy="40%" r="65%">
+      <stop offset="0" stop-color="#2c3e7a"/>
+      <stop offset="1" stop-color="#0d1433"/>
+    </radialGradient>
+    <linearGradient id="sv-metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b0bec5"/>
+      <stop offset="0.5" stop-color="#eceff1"/>
+      <stop offset="1" stop-color="#90a4ae"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="100" fill="url(#sv-bg)"/>
+  <g clip-path="url(#shivratri-clip)">
+
+  <!-- crescent moon -->
+  <path d="M150 30a24 24 0 1 0 14 40 20 20 0 1 1-14-40z" fill="#fff3c4"/>
+  <!-- stars -->
+  <g fill="#e8eaf6">
+    <circle cx="40" cy="40" r="1.6"/><circle cx="62" cy="24" r="1.2"/><circle cx="34" cy="78" r="1.2"/>
+    <circle cx="170" cy="110" r="1.4"/><circle cx="126" cy="22" r="1.1"/>
+  </g>
+
+  <!-- snow mountains -->
+  <path d="M0 160l40-46 26 26 34-48 40 52 22-20 38 36v40H0z" fill="#3f4f8f"/>
+  <path d="M100 92l-12 17 8-4 6 6 6-8 8 3z" fill="#ffffff" opacity="0.85"/>
+  <path d="M40 114l-10 12 7-2 5 4 5-6z" fill="#ffffff" opacity="0.7"/>
+
+  <!-- trishul -->
+  <g>
+    <rect x="96" y="58" width="8" height="128" rx="3" fill="#8d6e63"/>
+    <path d="M100 26l8 22-8 14-8-14z" fill="url(#sv-metal)"/>
+    <path d="M70 46c0 18 10 28 26 30v-8c-10-2-16-10-16-22z" fill="url(#sv-metal)"/>
+    <path d="M130 46c0 18-10 28-26 30v-8c10-2 16-10 16-22z" fill="url(#sv-metal)"/>
+    <rect x="88" y="72" width="24" height="6" rx="3" fill="#ffca28"/>
+  </g>
+
+  <!-- damru tied to trishul -->
+  <g transform="translate(100 100)">
+    <path d="M-20 -12l40 24M-20 12l40 -24" stroke="none"/>
+    <path d="M-22 -12h16l6 12-6 12h-16z" fill="#a1502a"/>
+    <path d="M22 -12h-16l-6 12 6 12h16z" fill="#a1502a"/>
+    <rect x="-24" y="-14" width="6" height="28" rx="2" fill="#d84315"/>
+    <rect x="18" y="-14" width="6" height="28" rx="2" fill="#d84315"/>
+    <path d="M-4 0c-10 6-14 14-12 22" stroke="#ffca28" stroke-width="1.5" fill="none"/>
+    <circle cx="-16" cy="22" r="3" fill="#ffca28"/>
+  </g>
+
+  <!-- rudraksha beads -->
+  <g fill="#6d3a1d" stroke="#3e1f0e" stroke-width="0.8">
+    <circle cx="80" cy="126" r="3.5"/><circle cx="86" cy="134" r="3.5"/><circle cx="94" cy="139" r="3.5"/>
+    <circle cx="106" cy="139" r="3.5"/><circle cx="114" cy="134" r="3.5"/><circle cx="120" cy="126" r="3.5"/>
+  </g>
+  </g>
+</svg>

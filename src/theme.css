@@ -1,0 +1,261 @@
+/*
+ * Theme polish — loaded after Bootstrap so it wins.
+ * Keeps the original SHS colours (maroon #690000, gold #edd698 / #deb871, rust #ad603a)
+ * and only softens shapes: rounded corners, gentler shadows, smooth hover states.
+ */
+
+:root {
+  --shs-maroon: #690000;
+  --shs-gold: #edd698;
+  --shs-gold-dark: #deb871;
+  --shs-rust: #ad603a;
+  --shs-radius: 14px;
+  --shs-radius-sm: 8px;
+  --shs-shadow: 0 6px 22px rgba(60, 30, 0, 0.16);
+  --shs-shadow-hover: 0 12px 32px rgba(60, 30, 0, 0.22);
+}
+
+/* ---------- Bootstrap 5 compatibility ---------- */
+
+/* BS5 ships its own .bg-black (pure black, !important); keep the site's gold footer bar */
+.bg-black {
+  background-color: var(--shs-gold-dark) !important;
+}
+
+/* ---------- Header / navigation ---------- */
+
+.navbar-header {
+  background: rgba(255, 250, 235, 0.35);
+  backdrop-filter: blur(2px);
+}
+
+.navbar-light .navbar-nav .nav-link {
+  border-radius: var(--shs-radius-sm);
+  padding: 6px 12px !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar-light .navbar-nav .nav-link:hover,
+.navbar-light .navbar-nav .nav-link.active,
+.navbar-light .navbar-nav .show > .nav-link {
+  border-bottom: none !important;
+  background-color: rgba(105, 0, 0, 0.08);
+  color: var(--shs-maroon) !important;
+}
+
+.nav-logout {
+  text-decoration: none !important;
+  text-align: start;
+  border: 0;
+  width: 100%;
+}
+
+@media (min-width: 992px) {
+  .nav-logout {
+    width: auto;
+  }
+}
+
+.navbar-header .dropdown-menu {
+  border: 1px solid rgba(173, 96, 58, 0.25);
+  border-radius: var(--shs-radius);
+  box-shadow: var(--shs-shadow);
+  overflow: hidden;
+  padding: 6px 0;
+}
+
+.navbar-header .dropdown-menu.show {
+  padding: 6px 0;
+}
+
+.dropdown-item {
+  padding: 8px 18px;
+  transition: background-color 0.15s ease;
+}
+
+.dropdown-item.active,
+.dropdown-item:active {
+  color: var(--shs-maroon) !important;
+}
+
+.navbar-toggler {
+  border-radius: var(--shs-radius-sm);
+  border-color: rgba(173, 96, 58, 0.4);
+}
+
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 3px rgba(173, 96, 58, 0.25);
+}
+
+/* ---------- Content panels ---------- */
+
+.inpagecontent,
+.inpagecontent2,
+.inpagecontent3,
+.inpagecontent4,
+.membercard,
+.audioBox,
+.map,
+.content-card {
+  border-radius: var(--shs-radius) !important;
+  box-shadow: var(--shs-shadow) !important;
+  overflow: hidden;
+}
+
+.membaerdetail,
+.inpageevent {
+  border-radius: 0 0 var(--shs-radius) var(--shs-radius);
+}
+
+.membercard {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.membercard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shs-shadow-hover) !important;
+}
+
+/* ---------- Images & carousels ---------- */
+
+.slide-image,
+.slide-image-contact,
+.imageHome,
+.imageContact,
+.containImage .container img {
+  border-radius: var(--shs-radius);
+  overflow: hidden;
+  box-shadow: var(--shs-shadow) !important;
+}
+
+.slide-image .carousel-item img,
+.slide-image-contact .carousel-item img {
+  border-radius: var(--shs-radius);
+}
+
+.carousel-indicators [data-bs-target] {
+  width: 22px;
+  height: 4px;
+  border-radius: 4px;
+}
+
+iframe {
+  border-radius: var(--shs-radius);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  border-radius: var(--shs-radius-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.join-now-btn,
+.join-now-btn2,
+.join-now-btn-small,
+.join-us-btn,
+.portfolio-btn,
+.btn-portfolio-home {
+  border-radius: var(--shs-radius-sm);
+  transition: all 0.2s ease;
+}
+
+.join-now-btn:hover,
+.join-now-btn2:hover {
+  box-shadow: 0 6px 16px rgba(105, 0, 0, 0.2);
+}
+
+/* ---------- Forms ---------- */
+
+.form-control,
+.form-select,
+.input-connect,
+.input-connect2 {
+  border-radius: var(--shs-radius-sm) !important;
+}
+
+.form-control:focus,
+.form-select:focus,
+.input-connect:focus,
+.input-connect2:focus {
+  border-color: var(--shs-rust) !important;
+  box-shadow: 0 0 0 3px rgba(173, 96, 58, 0.2);
+  outline: none;
+}
+
+.loginForm {
+  border-radius: var(--shs-radius);
+  box-shadow: var(--shs-shadow);
+}
+
+/* ---------- Modals & toasts ---------- */
+
+.modal-content {
+  border: none;
+  border-radius: var(--shs-radius);
+  box-shadow: var(--shs-shadow-hover);
+  overflow: hidden;
+}
+
+.modal-header {
+  background: linear-gradient(180deg, #fff8f0 0%, #fff3e6 100%);
+  border-bottom: 1px solid rgba(173, 96, 58, 0.2);
+}
+
+.modal-title {
+  color: var(--shs-maroon);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.Toastify__toast {
+  border-radius: var(--shs-radius-sm);
+}
+
+/* ---------- Tables (MUI schedule table) ---------- */
+
+.MuiPaper-root.MuiTableContainer-root {
+  border-radius: var(--shs-radius);
+  box-shadow: var(--shs-shadow);
+}
+
+/* ---------- Event cards ---------- */
+
+.events-section {
+  padding-top: 10px;
+}
+
+.ticket-card {
+  border-radius: 18px;
+  border: 1px solid rgba(173, 96, 58, 0.18);
+}
+
+/* ---------- Footer ---------- */
+
+.bottemFooter {
+  border-top: 1px solid rgba(173, 96, 58, 0.35);
+}
+
+.bottemFooter p a {
+  text-decoration: none;
+}
+
+.bottemFooter p a:hover {
+  text-decoration: underline;
+}
+
+/* Primary buttons use the SHS maroon instead of Bootstrap blue */
+.btn-primary {
+  --bs-btn-bg: var(--shs-maroon);
+  --bs-btn-border-color: var(--shs-maroon);
+  --bs-btn-hover-bg: #8a1a0a;
+  --bs-btn-hover-border-color: #8a1a0a;
+  --bs-btn-active-bg: #520000;
+  --bs-btn-active-border-color: #520000;
+  --bs-btn-disabled-bg: var(--shs-maroon);
+  --bs-btn-disabled-border-color: var(--shs-maroon);
+  --bs-btn-focus-shadow-rgb: 105, 0, 0;
+}

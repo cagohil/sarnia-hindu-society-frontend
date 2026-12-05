@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Yoga Day">
+  <defs>
+    <clipPath id="yoga-clip"><circle cx="100" cy="100" r="100"/></clipPath>
+    <radialGradient id="sky" cx="50%" cy="40%" r="65%">
+      <stop offset="0" stop-color="#fff6e0"/>
+      <stop offset="1" stop-color="#ffd9a3"/>
+    </radialGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffcf4d"/>
+      <stop offset="1" stop-color="#ff8a00"/>
+    </radialGradient>
+  </defs>
+  <circle cx="100" cy="100" r="100" fill="url(#sky)"/>
+  <g clip-path="url(#yoga-clip)">
+  <!-- sun rays -->
+  <g stroke="#ff9f1c" stroke-width="5" stroke-linecap="round" opacity="0.55">
+    <line x1="100" y1="22" x2="100" y2="36"/>
+    <line x1="52" y1="40" x2="61" y2="51"/>
+    <line x1="148" y1="40" x2="139" y2="51"/>
+    <line x1="30" y1="84" x2="44" y2="86"/>
+    <line x1="170" y1="84" x2="156" y2="86"/>
+  </g>
+  <circle cx="100" cy="86" r="44" fill="url(#sun)"/>
+  <!-- meditating figure (lotus pose) -->
+  <g fill="#690000">
+    <circle cx="100" cy="62" r="11"/>
+    <path d="M100 75c-11 0-17 7-18 17l-2 20c0 4 3 7 7 7h26c4 0 7-3 7-7l-2-20c-1-10-7-17-18-17z"/>
+    <!-- arms resting on knees -->
+    <path d="M84 86c-8 6-16 16-22 28-2 4 1 8 5 8 3 0 5-2 6-4 4-9 9-16 15-21z"/>
+    <path d="M116 86c8 6 16 16 22 28 2 4-1 8-5 8-3 0-5-2-6-4-4-9-9-16-15-21z"/>
+    <!-- crossed legs -->
+    <path d="M52 128c0-9 12-14 26-14h44c14 0 26 5 26 14 0 7-8 11-18 11H70c-10 0-18-4-18-11z"/>
+  </g>
+  <!-- mat -->
+  <rect x="38" y="142" width="124" height="9" rx="4.5" fill="#2e7d32"/>
+  <rect x="38" y="142" width="124" height="3" rx="1.5" fill="#43a047"/>
+  <!-- lotus -->
+  <g transform="translate(100 172)" fill="#e91e63" opacity="0.85">
+    <path d="M0-12c5 6 5 12 0 16-5-4-5-10 0-16z"/>
+    <path d="M-4 4c-10 0-16-6-17-12 7-1 13 2 17 8z"/>
+    <path d="M4 4c10 0 16-6 17-12-7-1-13 2-17 8z"/>
+  </g>
+  </g>
+</svg>

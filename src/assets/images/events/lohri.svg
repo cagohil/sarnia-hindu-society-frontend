@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Lohri bonfire">
+  <defs>
+    <clipPath id="lohri-clip"><circle cx="100" cy="100" r="100"/></clipPath>
+    <radialGradient id="lh-bg" cx="50%" cy="62%" r="65%">
+      <stop offset="0" stop-color="#5a1d0a"/>
+      <stop offset="1" stop-color="#1c0b05"/>
+    </radialGradient>
+    <radialGradient id="lh-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ff9800" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ff9800" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lh-fire" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe082"/>
+      <stop offset="0.5" stop-color="#ff9800"/>
+      <stop offset="1" stop-color="#e53935"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="100" fill="url(#lh-bg)"/>
+  <g clip-path="url(#lohri-clip)">
+  <circle cx="100" cy="118" r="76" fill="url(#lh-glow)"/>
+
+  <!-- flames -->
+  <path d="M100 42c18 22 34 40 34 64 0 22-15 36-34 36s-34-14-34-36c0-14 8-24 14-32 2 10 6 16 12 18-4-18 2-34 8-50z" fill="url(#lh-fire)"/>
+  <path d="M100 82c10 12 16 22 16 34 0 12-7 20-16 20s-16-8-16-20c0-8 4-14 8-18 0 6 3 10 6 11-2-10 0-18 2-27z" fill="#fff3c4"/>
+
+  <!-- logs -->
+  <g stroke-linecap="round">
+    <line x1="58" y1="166" x2="142" y2="140" stroke="#6d3a1d" stroke-width="12"/>
+    <line x1="58" y1="140" x2="142" y2="166" stroke="#8d4f28" stroke-width="12"/>
+    <line x1="70" y1="170" x2="130" y2="170" stroke="#5a2f17" stroke-width="10"/>
+  </g>
+  <g fill="#d18b54"><circle cx="58" cy="166" r="5"/><circle cx="142" cy="166" r="5"/><circle cx="70" cy="170" r="4"/><circle cx="130" cy="170" r="4"/></g>
+
+  <!-- sparks -->
+  <g fill="#ffcc80">
+    <circle cx="68" cy="56" r="2.2"/><circle cx="134" cy="48" r="2"/><circle cx="150" cy="80" r="1.6"/>
+    <circle cx="52" cy="90" r="1.6"/><circle cx="118" cy="30" r="1.8"/><circle cx="84" cy="34" r="1.4"/>
+  </g>
+
+  <!-- peanuts & rewri offering -->
+  <g transform="translate(160 160)">
+    <ellipse rx="18" ry="6" fill="#bf8a4a"/>
+    <g fill="#f5deb3"><circle cx="-8" cy="-4" r="3.5"/><circle cx="0" cy="-6" r="3.5"/><circle cx="8" cy="-4" r="3.5"/><circle cx="-3" cy="-1" r="3"/><circle cx="5" cy="-1" r="3"/></g>
+  </g>
+  </g>
+</svg>

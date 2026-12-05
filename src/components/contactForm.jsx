@@ -1,5 +1,6 @@
-import React, { useRef } from "react";
+import React, { useRef , useState } from "react";
 import emailjs from "@emailjs/browser";
+import { api } from "../lib/api";
 import { toast } from "react-toastify";
 import AOS from "aos";
 import "aos/dist/aos.css";
@@ -12,34 +13,41 @@ const ContactForm = ({ contactUsForm = true, MembershipAndDonationCards = false 
   AOS.init();
   const form = useRef();
 
-  const sendEmail = (e) => {
-    e.preventDefault();
+  const [sending, setSending] = useState(false);
 
-    emailjs
-      .sendForm(
-        "service_87qe8t7",
-        "template_lojbowq",
-        form.current,
-        "BCuvHiaPQHvkFutW7"
-      )
-      .then(
-        (result) => {
-          console.log(result.text);
-          toast.success("Submitted Successfully!");
-          setTimeout(() => {
-            e.target.reset();
-          }, 5000);
+  const sendEmail = async (e) => {
+    e.preventDefault();
+    const formEl = form.current;
+    const data = new FormData(formEl);
+    setSending(true);
+    try {
+      // 1) Save the message so it shows up in the dashboard (Connect Queries).
+      await api.post(
+        "/queries",
+        {
+          name: data.get("Name"),
+          email: data.get("Email"),
+          message: data.get("Message"),
+          website: data.get("website"),
         },
-        (error) => {
-          console.log(error.text);
-          toast.error("Please try again.");
-        }
+        { auth: false }
       );
+      // 2) Also send the usual email notification (best effort).
+      emailjs
+        .sendForm("service_87qe8t7", "template_lojbowq", formEl, { publicKey: "BCuvHiaPQHvkFutW7" })
+        .catch((error) => console.warn("Email notification failed", error));
+      toast.success("Thank you! Your message has been sent.");
+      formEl.reset();
+    } catch (error) {
+      toast.error(error.message || "Please try again.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
     <div style={{ fontFamily: "Georgia, Times New Roman, Times, serif" }}>
-      <div className="container-fluid contact-container pt-0 pl-0 pr-0">
+      <div className="container-fluid contact-container pt-0 ps-0 pe-0">
         <div style={{ maxWidth: "1400px", margin: "auto" }}>
           <div className="row">
             {/* Mandir Info Section */}
@@ -65,7 +73,7 @@ const ContactForm = ({ contactUsForm = true, MembershipAndDonationCards = false 
                       >
                         <strong>
                           <Link to="/schedule">
-                            <i className="fa-solid fa-calendar-days mr-2"></i>
+                            <i className="fa-solid fa-calendar-days me-2"></i>
                             Second Sunday of every Month <br />
                             10:30 AM to 1:00 PM
                           </Link>
@@ -77,7 +85,7 @@ const ContactForm = ({ contactUsForm = true, MembershipAndDonationCards = false 
                       >
                         <strong>
                           <a href="mailto:sarniahindusociety@yahoo.ca">
-                            <i className="fa-solid fa-envelope mr-2"></i>
+                            <i className="fa-solid fa-envelope me-2"></i>
                             sarniahindusociety@yahoo.ca
                           </a>
                         </strong>
@@ -88,7 +96,7 @@ const ContactForm = ({ contactUsForm = true, MembershipAndDonationCards = false 
                       >
                         <strong>
                           <a href="https://www.google.com/maps/place/217+College+Ave+N,+Sarnia,+ON+N7T+6B5,+Canada/@42.9746337,-82.4041141,17z/data=!3m1!4b1!4m5!3m4!1s0x88259cc5b5978ccf:0x22020c816248f77a!8m2!3d42.9746337!4d-82.4019201">
-                            <i className="fa-solid fa-location-dot mr-2"></i>217
+                            <i className="fa-solid fa-location-dot me-2"></i>217
                             College Ave North, Sarnia,
                             <br /> Ontario, N7T 6B5
                           </a>
@@ -101,7 +109,7 @@ const ContactForm = ({ contactUsForm = true, MembershipAndDonationCards = false 
             </div>
 
             {/* Image Carousel Section */}
-            <div className="col-lg-4 col-xl-4 imageBox pr-0 pl-0 col-md-12 col-margin">
+            <div className="col-lg-4 col-xl-4 imageBox pe-0 ps-0 col-md-12 col-margin">
               <Carousel fade className="slide-image-contact">
                 <Carousel.Item>
                   <img
@@ -128,6 +136,12 @@ const ContactForm = ({ contactUsForm = true, MembershipAndDonationCards = false 
                     <div className="text-center">
                       <p className="headclass">CONNECT WITH US</p>
                       <form ref={form} onSubmit={sendEmail}>
+                        <div className="contact-honeypot" aria-hidden="true">
+                          <label>
+                            Leave this empty
+                            <input name="website" tabIndex={-1} autoComplete="off" />
+                          </label>
+                        </div>
                         <p className="contact-p">
                           <input
                             name="Name"
@@ -165,9 +179,10 @@ const ContactForm = ({ contactUsForm = true, MembershipAndDonationCards = false 
                           data-aos-duration="1000"
                           className="join-now-btn"
                           type="submit"
+                          disabled={sending}
                           value="Send"
                         >
-                          Submit
+                          {sending ? "Sending…" : "Submit"}
                         </button>
                       </form>
                     </div>

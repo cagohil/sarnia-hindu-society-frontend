@@ -1,171 +1,84 @@
-import React, { useEffect, useState } from 'react';
+import { useState } from "react";
 import { Navbar, Nav, Container, NavDropdown } from "react-bootstrap";
-import { debounce } from '../utilities/helpers';
-import logo from '../assets/images/logo.png';
+import { NavLink } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import { LinkContainer } from 'react-router-bootstrap'
-import { ToggleOff } from '@mui/icons-material';
-import { useNavigate } from "react-router-dom";
-import { toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
-
-
-const handleClick = (e) => {
-  window.scroll(0, 0);
-  ToggleOff()
-}
+import logo from "../assets/images/logo.png";
 
 AOS.init({});
 
+const ABOUT_LINKS = [
+  { to: "/about-city-of-sarnia", label: "About City Of Sarnia" },
+  { to: "/what-we-do", label: "What We do" },
+  { to: "/board-of-directors-and-other-function", label: "Board of Directors and other Functions" },
+  { to: "/sanatan-kids", label: "Sanatan Kids" },
+  { to: "/schedule", label: "Monthly Mandir Schedule" },
+  { to: "/education", label: "Education" },
+  { to: "/gallery", label: "Photo Gallery" },
+  { to: "/aarti-audios", label: "Aarti Audios" },
+  { to: "/shs-bhajan-book", label: "SHS Bhajan book" },
+];
+
+const MAIN_LINKS = [
+  { to: "/membership", label: "Membership" },
+  { to: "/donation", label: "Donation" },
+  { to: "/resources", label: "Resource Links" },
+  { to: "/mandir-rentals", label: "Mandir Rentals" },
+  { to: "/contact", label: "Contact" },
+];
+
 const Header = () => {
-  const navigate = useNavigate();
-  const handleLogout = () => {
-    localStorage.removeItem('adminToken');
-    navigate('/#/login');
-    window.scroll(0, 0);
-    toast.success('Logout Successfully!');
-  }
-  const [prevScrollPos, setPrevScrollPos] = useState(0);
-  const [visible, setVisible] = useState(true);
+  const [expanded, setExpanded] = useState(false);
+  const { status } = useAuth();
+  const isLoggedIn = status === "authenticated";
 
-  const handleScroll = debounce(() => {
-    const currentScrollPos = window.pageYOffset;
+  const closeMenu = () => {
+    setExpanded(false);
+    window.scrollTo(0, 0);
+  };
 
-    setVisible((prevScrollPos > currentScrollPos && prevScrollPos - currentScrollPos > 70) || currentScrollPos < 10);
 
-    setPrevScrollPos(currentScrollPos);
-  }, 100);
-
-  useEffect(() => {
-    window.addEventListener('scroll', handleScroll);
-
-    return () => window.removeEventListener('scroll', handleScroll);
-
-  }, [prevScrollPos, visible, handleScroll]);
-  const navbarStyles = {
-    position: 'fixed',
-    color: "white !important",
-    width: '100%',
-    textAlign: 'center',
-    zIndex: '11',
-    transition: 'top 0.6s',
-    boxShadow: "0 0 10px 0 rgb(0 0 0 / 10%)",
-    borderBottom: "2px solid #ad603a"
-  }
   return (
-    <div className="navbar-header" >
-      <Container><Navbar expand="lg">
-        <Navbar.Brand to="/"><img data-aos="zoom-in-down" alt='' src={logo} style={{ width: '80px' }} /></Navbar.Brand>
-        <Navbar.Toggle aria-controls="basic-navbar-nav" />
-        <Navbar.Collapse id="basic-navbar-nav">
-          <Nav className="mr-auto">
-          </Nav>
-          <Nav>
-            <LinkContainer to="/"><Nav.Link className='linkOne'>Home</Nav.Link></LinkContainer>
-
-            <NavDropdown className='linktwo' title="About Us" id="basic-nav-dropdown">
-              <LinkContainer to="/about-city-of-sarnia">
-                <NavDropdown.Item ><i className="fa-solid fa-angle-right pr-2"></i>About City Of Sarnia</NavDropdown.Item>
-              </LinkContainer>
-              <LinkContainer to="/what-we-do">
-                <NavDropdown.Item ><i className="fa-solid fa-angle-right pr-2"></i>What We do</NavDropdown.Item>
-              </LinkContainer>
-              <LinkContainer to="/board-of-directors-and-other-function">
-                <NavDropdown.Item ><i className="fa-solid fa-angle-right pr-2"></i>Board of Directors and other Functions</NavDropdown.Item></LinkContainer>
-              {/* <LinkContainer to="/events">
-                <NavDropdown.Item ><i className="fa-solid fa-angle-right pr-2"></i>Upcoming Events</NavDropdown.Item>
-              </LinkContainer> */}
-              <LinkContainer to="/sanatan-kids">
-                <NavDropdown.Item ><i className="fa-solid fa-angle-right pr-2"></i>Sanatan Kids</NavDropdown.Item>
-              </LinkContainer>
-              <LinkContainer to="/schedule">
-                <NavDropdown.Item ><i className="fa-solid fa-angle-right pr-2"></i>Monthly Mandir Schedule</NavDropdown.Item>
-              </LinkContainer>
-              <LinkContainer to="/education">
-                <NavDropdown.Item ><i className="fa-solid fa-angle-right pr-2"></i>Education</NavDropdown.Item>
-              </LinkContainer>
-
-              <LinkContainer to="/gallery">
-                <NavDropdown.Item ><i className="fa-solid fa-angle-right pr-2"></i>Photo Gallery</NavDropdown.Item>
-              </LinkContainer>
-
-
-              <LinkContainer to="/aarti-audios">
-                <NavDropdown.Item ><i className="fa-solid fa-angle-right pr-2"></i>Aarti Audios</NavDropdown.Item>
-              </LinkContainer>
-              <LinkContainer to="/shs-bhajan-book">
-                <NavDropdown.Item ><i className="fa-solid fa-angle-right pr-2"></i>SHS Bhajan book</NavDropdown.Item>
-              </LinkContainer>
-            </NavDropdown>
-            <LinkContainer to="/membership"><Nav.Link className='linktwo'>Membership</Nav.Link></LinkContainer>
-            <LinkContainer to="/donation"><Nav.Link className='linktwo'>Donation</Nav.Link></LinkContainer>
-            <LinkContainer to="/resources"><Nav.Link className='linktwo'>Resource Links</Nav.Link></LinkContainer>
-            <LinkContainer to="/mandir-rentals"><Nav.Link className='linktwo'>Mandir Rentals</Nav.Link></LinkContainer>
-            <LinkContainer to="/contact"><Nav.Link className='linktwo'>Contact</Nav.Link></LinkContainer>
-            {!localStorage.getItem('adminToken') ?
-              <LinkContainer to="/login"><Nav.Link>Login</Nav.Link></LinkContainer>
-              : <LinkContainer to="/login" onClick={handleLogout}><Nav.Link>Logout<i className="ml-1 fa-solid fa-arrow-right-from-bracket"></i></Nav.Link></LinkContainer>}
-          </Nav>
-
-        </Navbar.Collapse>
-      </Navbar></Container>
-
-      {/* <div className='navbar2' style={{ ...navbarStyles, top: visible ? '-520px' : '0' }}>
-      <Container ><Navbar expand="lg">
-        <Navbar.Brand to="/"><img alt='' data-aos="zoom-in-down" src={logo} style={{width:'80px'}}/></Navbar.Brand>
+    <div className="navbar-header">
+      <Container>
+        <Navbar expand="lg" variant="light" expanded={expanded} onToggle={setExpanded}>
+          <Navbar.Brand as={NavLink} to="/" onClick={closeMenu}>
+            <img data-aos="zoom-in-down" alt="Sarnia Hindu Society" src={logo} style={{ width: "80px" }} />
+          </Navbar.Brand>
           <Navbar.Toggle aria-controls="basic-navbar-nav" />
           <Navbar.Collapse id="basic-navbar-nav">
-            <Nav className="mr-auto">
-            </Nav>
-            <Nav className='nav-link2 navbarHeight'>
-              <LinkContainer onClick={handleClick} to="/"><Nav.Link className='linkOne'>Home</Nav.Link></LinkContainer>
-              <NavDropdown className='linktwo' title="About Us" id="basic-nav-dropdown">
-              <LinkContainer  to="/about-city-of-sarnia">
-              <NavDropdown.Item ><i className="fa-solid fa-angle-right pr-2"></i>About City Of Sarnia</NavDropdown.Item>
-              </LinkContainer>
-              <LinkContainer onClick={handleClick} to="/what-we-do">
-              <NavDropdown.Item ><i className="fa-solid fa-angle-right pr-2"></i>What We do</NavDropdown.Item>
-              </LinkContainer>
-              <LinkContainer onClick={handleClick} to="/board-of-directors-and-other-function">
-              <NavDropdown.Item ><i className="fa-solid fa-angle-right pr-2"></i>Board of Directors and other Functions</NavDropdown.Item></LinkContainer>
-              <LinkContainer onClick={handleClick} to="/events">
-              <NavDropdown.Item ><i className="fa-solid fa-angle-right pr-2"></i>Upcoming Events</NavDropdown.Item>
-              </LinkContainer>
-              <LinkContainer onClick={handleClick} to="/schedule">
-              <NavDropdown.Item ><i className="fa-solid fa-angle-right pr-2"></i>Monthly Mandir Schedule</NavDropdown.Item>
-              </LinkContainer>
+            <Nav className="ms-auto align-items-lg-center">
+              <Nav.Link as={NavLink} to="/" end className="linkOne" onClick={closeMenu}>
+                Home
+              </Nav.Link>
 
-              <LinkContainer onClick={handleClick} to="/education">
-              <NavDropdown.Item ><i className="fa-solid fa-angle-right pr-2"></i>Education</NavDropdown.Item>
-              </LinkContainer>
-
-              <LinkContainer onClick={handleClick} to="/mandir-rentals">
-              <NavDropdown.Item ><i className="fa-solid fa-angle-right pr-2"></i>Mandir Rentals</NavDropdown.Item>
-              </LinkContainer>
-
-
-              <LinkContainer onClick={handleClick} to="/aarti-audios">
-              <NavDropdown.Item ><i className="fa-solid fa-angle-right pr-2"></i>Aarti Audios</NavDropdown.Item>
-              </LinkContainer>
-              <LinkContainer onClick={handleClick} to="/shs-bhajan-book">
-              <NavDropdown.Item ><i className="fa-solid fa-angle-right pr-2"></i>SHS Bhajan book</NavDropdown.Item>
-              </LinkContainer>
+              <NavDropdown className="linktwo" title="About Us" id="basic-nav-dropdown">
+                {ABOUT_LINKS.map((link) => (
+                  <NavDropdown.Item key={link.to} as={NavLink} to={link.to} onClick={closeMenu}>
+                    <i className="fa-solid fa-angle-right pe-2"></i>
+                    {link.label}
+                  </NavDropdown.Item>
+                ))}
               </NavDropdown>
 
-              <LinkContainer onClick={handleClick} to="/membership"><Nav.Link className='linktwo'>Membership</Nav.Link></LinkContainer>
-              <LinkContainer onClick={handleClick} to="/donation"><Nav.Link className='linktwo'>Donation</Nav.Link></LinkContainer>
-              <LinkContainer onClick={handleClick} to="/gallery"><Nav.Link className='linktwo'>Photo Gallery</Nav.Link></LinkContainer>
-              <LinkContainer onClick={handleClick} to="/contact"><Nav.Link className='linktwo'>Contact</Nav.Link></LinkContainer>
-              {!localStorage.getItem('adminToken')?
-              <LinkContainer to="/login"><Nav.Link>Login</Nav.Link></LinkContainer>
-              :<LinkContainer to="/login" onClick={handleLogout}><Nav.Link>Logout<i className="ml-1 fa-solid fa-arrow-right-from-bracket"></i></Nav.Link></LinkContainer>}
+              {MAIN_LINKS.map((link) => (
+                <Nav.Link key={link.to} as={NavLink} to={link.to} className="linktwo" onClick={closeMenu}>
+                  {link.label}
+                </Nav.Link>
+              ))}
+
+              {isLoggedIn && (
+                <Nav.Link as={NavLink} to="/manage/dashboard" onClick={closeMenu}>
+                  Admin
+                </Nav.Link>
+              )}
             </Nav>
           </Navbar.Collapse>
-        </Navbar></Container>
-      </div> */}
+        </Navbar>
+      </Container>
     </div>
-
   );
-}
-export default Header
+};
+
+export default Header;

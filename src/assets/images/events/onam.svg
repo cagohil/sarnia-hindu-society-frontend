@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Onam pookalam flower rangoli">
+  <defs>
+    <clipPath id="onam-clip"><circle cx="100" cy="100" r="100"/></clipPath>
+    <radialGradient id="on-bg" cx="50%" cy="50%" r="60%">
+      <stop offset="0" stop-color="#f3fbe9"/>
+      <stop offset="1" stop-color="#b9e29a"/>
+    </radialGradient>
+  </defs>
+  <circle cx="100" cy="100" r="100" fill="url(#on-bg)"/>
+  <g clip-path="url(#onam-clip)">
+
+  <!-- pookalam rings -->
+  <g transform="translate(100 100)">
+    <circle r="80" fill="#2e7d32"/>
+    <circle r="72" fill="#ffeb3b"/>
+    <!-- 12 coloured wedges -->
+    <g>
+      <path d="M0 0L0 -64A64 64 0 0 1 32 -55.4Z" fill="#ff5722"/>
+      <path d="M0 0L32 -55.4A64 64 0 0 1 55.4 -32Z" fill="#ffffff"/>
+      <path d="M0 0L55.4 -32A64 64 0 0 1 64 0Z" fill="#e91e63"/>
+      <path d="M0 0L64 0A64 64 0 0 1 55.4 32Z" fill="#ff9800"/>
+      <path d="M0 0L55.4 32A64 64 0 0 1 32 55.4Z" fill="#ffffff"/>
+      <path d="M0 0L32 55.4A64 64 0 0 1 0 64Z" fill="#9c27b0"/>
+      <path d="M0 0L0 64A64 64 0 0 1 -32 55.4Z" fill="#ff5722"/>
+      <path d="M0 0L-32 55.4A64 64 0 0 1 -55.4 32Z" fill="#ffffff"/>
+      <path d="M0 0L-55.4 32A64 64 0 0 1 -64 0Z" fill="#e91e63"/>
+      <path d="M0 0L-64 0A64 64 0 0 1 -55.4 -32Z" fill="#ff9800"/>
+      <path d="M0 0L-55.4 -32A64 64 0 0 1 -32 -55.4Z" fill="#ffffff"/>
+      <path d="M0 0L-32 -55.4A64 64 0 0 1 0 -64Z" fill="#9c27b0"/>
+    </g>
+    <circle r="40" fill="#c62828"/>
+    <!-- inner petals -->
+    <g fill="#ffca28">
+      <ellipse cy="-26" rx="8" ry="13"/><ellipse cy="-26" rx="8" ry="13" transform="rotate(45)"/>
+      <ellipse cy="-26" rx="8" ry="13" transform="rotate(90)"/><ellipse cy="-26" rx="8" ry="13" transform="rotate(135)"/>
+      <ellipse cy="-26" rx="8" ry="13" transform="rotate(180)"/><ellipse cy="-26" rx="8" ry="13" transform="rotate(225)"/>
+      <ellipse cy="-26" rx="8" ry="13" transform="rotate(270)"/><ellipse cy="-26" rx="8" ry="13" transform="rotate(315)"/>
+    </g>
+    <circle r="14" fill="#ffffff"/>
+    <circle r="8" fill="#ff9800"/>
+    <!-- dotted outline -->
+    <circle r="72" fill="none" stroke="#ff9800" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/>
+  </g>
+
+  </g>
+</svg>

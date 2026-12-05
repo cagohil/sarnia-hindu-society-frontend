@@ -1,25 +1,16 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import React from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import { Link } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { useAuth } from "../context/AuthContext";
 
 const handleClick = (e) => {
   window.scroll(0, 0);
 };
 AOS.init();
 const Footer = () => {
-  const navigate = useNavigate();
-  const handleLogout = () => {
-    localStorage.removeItem("adminToken");
-    navigate("/#/login");
-    window.scroll(0, 0);
-    toast.success("Logout Successfully !");
-  };
+  const isLoggedIn = useAuth().status === "authenticated";
   const today = new Date();
   const year = today.getFullYear();
   return (
@@ -35,7 +26,7 @@ const Footer = () => {
               data-aos-duration="1000"
             >
               <div style={{ marginLeft: "20px" }}>
-                <h5 className="text-uppercase pt-2 font-weight-normal">
+                <h5 className="text-uppercase pt-2 fw-normal">
                   Quick links
                 </h5>
                 <ul className="ul-li-remove">
@@ -86,24 +77,11 @@ const Footer = () => {
                       <i className="fa-solid fa-angle-right"></i> Sanatan Kids
                     </Link>
                   </li>
-                  {!localStorage.getItem("adminToken") ? (
-                    <li className="li-footer p1">
-                      <Link onClick={handleClick} to="/login" className="a-fff">
-                        <i className="fa-solid fa-angle-right"></i> Login
-                      </Link>
-                    </li>
-                  ) : (
-                    <li className="li-footer p1">
-                      <Link
-                        onClick={handleLogout}
-                        to="/login"
-                        className="a-fff"
-                      >
-                        <i className="fa-solid fa-angle-right"></i> Logout
-                        <i className="ml-1 fa-solid fa-arrow-right-from-bracket"></i>
-                      </Link>
-                    </li>
-                  )}
+                  <li className="li-footer p1">
+                    <Link onClick={handleClick} to={isLoggedIn ? "/manage/dashboard" : "/login"} className="a-fff">
+                      <i className="fa-solid fa-angle-right"></i> {isLoggedIn ? "Dashboard" : "Admin Login"}
+                    </Link>
+                  </li>
                   <li className="li-footer p1">
                     <Link onClick={handleClick} to="/contact" className="a-fff">
                       <i className="fa-solid fa-angle-right"></i> Contact Us
@@ -120,7 +98,7 @@ const Footer = () => {
               data-aos-duration="1000"
             >
               <div style={{ marginLeft: "20px" }}>
-                {/* <h5 className="text-uppercase pt-2 font-weight-normal">Quick links</h5> */}
+                {/* <h5 className="text-uppercase pt-2 fw-normal">Quick links</h5> */}
                 <ul className="ul-li-remove ">
                   
                   <li className="li-footer p1">
@@ -187,7 +165,7 @@ const Footer = () => {
               data-aos-duration="1000"
             >
               <div style={{ marginLeft: "20px" }}>
-                <h5 className="text-uppercase pt-2 font-weight-normal">
+                <h5 className="text-uppercase pt-2 fw-normal">
                   Get in Touch
                 </h5>
                 <ul className="ul-li-remove">
@@ -219,7 +197,7 @@ const Footer = () => {
                           href="https://www.facebook.com/sarniahindusociety"
                         >
                           <i
-                            className="fa fa-facebook-official fa-2x li-footer mr-2 font-weight-normal"
+                            className="fa fa-facebook-official fa-2x li-footer me-2 fw-normal"
                             aria-hidden="true"
                           ></i>
                         </a>
@@ -227,7 +205,7 @@ const Footer = () => {
                       <div className="a-fff">
                         <a target="_blank" rel="noopener noreferrer" href="/">
                           <i
-                            className="fa fa-twitter-square fa-2x mr-2 li-footer  font-weight-normal"
+                            className="fa fa-twitter-square fa-2x me-2 li-footer  fw-normal"
                             aria-hidden="true"
                           ></i>
                         </a>
@@ -235,7 +213,7 @@ const Footer = () => {
                       <div className="a-fff">
                         <a target="_blank" rel="noopener noreferrer" href="/">
                           <i
-                            className="fa fa-instagram fa-2x mr-2 li-footer  font-weight-normal"
+                            className="fa fa-instagram fa-2x me-2 li-footer  fw-normal"
                             aria-hidden="true"
                           ></i>
                         </a>

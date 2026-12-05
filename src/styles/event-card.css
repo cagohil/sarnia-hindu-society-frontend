@@ -1,0 +1,244 @@
+/* Event card designs (public site + dashboard preview) */
+
+.ev-theme--maroon { --ev-main: #690000; --ev-accent: #b30000; --ev-soft: #fff6ec; --ev-gold: #edd698; --ev-btn: linear-gradient(90deg, #b30000, #ff8a00); }
+.ev-theme--saffron { --ev-main: #a63f00; --ev-accent: #d35400; --ev-soft: #fff4e5; --ev-gold: #ffd27f; --ev-btn: linear-gradient(90deg, #d35400, #f39c12); }
+.ev-theme--royal { --ev-main: #1f3a93; --ev-accent: #2c56c9; --ev-soft: #f1f5ff; --ev-gold: #f4d35e; --ev-btn: linear-gradient(90deg, #1f3a93, #4a6fe3); }
+.ev-theme--emerald { --ev-main: #0f6e4f; --ev-accent: #16946a; --ev-soft: #eefaf4; --ev-gold: #f2e3b3; --ev-btn: linear-gradient(90deg, #0f6e4f, #27ae60); }
+.ev-theme--holi { --ev-main: #b0124f; --ev-accent: #e91e63; --ev-soft: #fff3f8; --ev-gold: #ffb300; --ev-btn: linear-gradient(90deg, #e91e63, #ff9800, #3d7bff); }
+
+.ev-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  border-radius: 18px;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #2b2b2b;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 8px 28px rgba(40, 20, 0, 0.14);
+}
+
+.ev-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 38px rgba(40, 20, 0, 0.2);
+}
+
+.ev-card .ev-card__title {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ev-main);
+}
+
+.ev-card__subtitle {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ev-accent);
+}
+
+.ev-card__date {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ev-accent) 9%, transparent);
+  color: var(--ev-main);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.ev-card__address {
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.ev-card__desc {
+  margin: 10px 0 14px;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: rgba(20, 20, 20, 0.82);
+  white-space: pre-line;
+}
+
+.ev-card__actions {
+  display: flex;
+  gap: 10px;
+}
+
+.ev-card__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 700;
+  color: #fff !important;
+  text-decoration: none !important;
+  background: var(--ev-btn);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--ev-accent) 25%, transparent);
+  transition: transform 0.15s ease;
+}
+
+.ev-card__btn:hover {
+  transform: translateY(-2px);
+}
+
+/* ---- Classic: ticket with round crest ---- */
+.ev-card--classic {
+  margin-top: 44px;
+  background: linear-gradient(180deg, #fffaf3 0%, var(--ev-soft) 100%);
+  border: 1px solid color-mix(in srgb, var(--ev-accent) 18%, transparent);
+}
+
+.ev-card--classic .ev-card__crest {
+  position: absolute;
+  left: 20px;
+  top: -44px;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--ev-gold) 0%, #fff 100%);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+.ev-card--classic .ev-card__crest img {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.ev-card--classic .ev-card__body {
+  padding: 62px 22px 22px;
+}
+
+/* ---- Banner: image on top ---- */
+.ev-card--banner {
+  overflow: hidden;
+  background: #fff;
+}
+
+.ev-card--banner .ev-card__banner {
+  height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #fff 0%, var(--ev-gold) 75%);
+  border-bottom: 4px solid var(--ev-accent);
+}
+
+.ev-card--banner .ev-card__banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Preset artwork is square/transparent: show it whole instead of cropping. */
+.ev-card--art.ev-card--banner .ev-card__banner img {
+  width: auto;
+  height: 156px;
+  max-width: 85%;
+  object-fit: contain;
+}
+
+.ev-card--banner .ev-card__body {
+  padding: 18px 22px 22px;
+}
+
+/* ---- Festive: coloured card with double border ---- */
+.ev-card--festive {
+  padding: 8px;
+  background: var(--ev-main);
+  text-align: center;
+}
+
+.ev-card--festive .ev-card__frame {
+  position: relative;
+  border-radius: 12px;
+  border: 2px dashed var(--ev-gold);
+  padding: 22px 20px 24px;
+  background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--ev-gold) 35%, #fff) 0%, #fff 70%);
+}
+
+.ev-card--festive .ev-card__festive-img {
+  width: 86px;
+  height: 86px;
+  object-fit: contain;
+  border-radius: 50%;
+  margin-bottom: 8px;
+}
+
+.ev-card--festive .ev-card__title {
+  font-size: 1.4rem;
+  letter-spacing: 0.3px;
+}
+
+.ev-card--festive .ev-card__actions {
+  justify-content: center;
+}
+
+/* ---- Minimal: image left ---- */
+.ev-card--minimal {
+  display: flex;
+  max-width: 560px;
+  overflow: hidden;
+  background: #fff;
+  border-left: 6px solid var(--ev-accent);
+}
+
+.ev-card--minimal .ev-card__side {
+  flex: 0 0 38%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--ev-soft);
+}
+
+.ev-card--minimal .ev-card__side img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ev-card--art.ev-card--minimal .ev-card__side img {
+  width: 78%;
+  max-height: 150px;
+  height: auto;
+  object-fit: contain;
+}
+
+.ev-card--minimal .ev-card__body {
+  padding: 18px 20px;
+}
+
+@media (max-width: 520px) {
+  .ev-card--minimal {
+    flex-direction: column;
+  }
+  .ev-card--minimal .ev-card__side {
+    height: 160px;
+  }
+}
+
+/* Public grid */
+.event-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 28px;
+  padding: 16px 0 8px;
+}
+
+.event-grid > .ev-card {
+  flex: 1 1 340px;
+}
+
+.event-grid > .ev-card--minimal {
+  flex-basis: 480px;
+}
